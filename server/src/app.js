@@ -4,6 +4,7 @@ import cors from "cors";
 import morgan from "morgan";
 import { connectDB } from "./config/db.js";
 import authRoutes from "./routes/auth.routes.js";
+import { verifyToken } from "./middlewares/auth.middleware.js";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -17,6 +18,9 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes)
+app.get("/api/test-auth", verifyToken, (req, res) => {
+  res.json({message: "Accès autorisé", admin: req.admin});
+});
 
 try {
   await connectDB();
