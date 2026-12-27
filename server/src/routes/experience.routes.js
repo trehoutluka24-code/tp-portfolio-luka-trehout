@@ -1,4 +1,5 @@
-import {router} from 'express';
+import {Router} from 'express';
+import { verifyToken } from '../middlewares/auth.middleware.js';
 import {
     getAllExperiences,
     getExperienceById,
@@ -7,13 +8,13 @@ import {
     deleteExperience
 } from '../controllers/experience.controller.js';
 
-const router = router();
+const router = Router();
 
 router.get('/', getAllExperiences);
 router.get('/:id', getExperienceById);
-router.post('/', createExperience);
-router.put('/:id', updateExperience);
-router.delete('/:id', deleteExperience);
+router.post('/', verifyToken, createExperience);
+router.put('/:id', verifyToken, updateExperience);
+router.delete('/:id', verifyToken, deleteExperience);
 
 
 

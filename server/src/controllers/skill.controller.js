@@ -1,4 +1,4 @@
-import Skill from "../models/skill.model.js";
+import Skill from "../models/Skill.js";
 
 export const getAllSkills = async (req, res) => {
     try {

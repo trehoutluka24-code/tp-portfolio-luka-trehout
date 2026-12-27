@@ -1,4 +1,4 @@
-import Experience from "../models/experience.model.js";
+import Experience from "../models/Experience.js";
 
 export const getAllExperiences = async (req, res) => {
     try {

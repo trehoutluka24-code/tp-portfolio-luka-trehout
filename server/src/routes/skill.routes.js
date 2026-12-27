@@ -1,3 +1,4 @@
+import { verifyToken } from '../middlewares/auth.middleware.js';
 import { Router } from 'express';
 import {
     getAllSkills,
@@ -11,9 +12,9 @@ const router = Router();
 
 router.get('/', getAllSkills);
 router.get('/:id', getSkillById);
-router.post('/', createSkill);
-router.put('/:id', updateSkill);
-router.delete('/:id', deleteSkill);
+router.post('/', verifyToken, createSkill);
+router.put('/:id', verifyToken, updateSkill);
+router.delete('/:id', verifyToken, deleteSkill);
 
 
 export default router;

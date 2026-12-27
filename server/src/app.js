@@ -4,6 +4,11 @@ import cors from "cors";
 import morgan from "morgan";
 import { connectDB } from "./config/db.js";
 import authRoutes from "./routes/auth.routes.js";
+import skillRoutes from "./routes/skill.routes.js";
+import projectRoutes from "./routes/project.routes.js"
+import experienceRoutes from "./routes/experience.routes.js"
+import messageRoutes from "./routes/message.routes.js"
+import profileRoutes from "./routes/profile.routes.js"
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -16,7 +21,13 @@ app.get("/", (req, res) => {
   res.send("API Portfolio OK");
 });
 
-app.use("/api/auth", authRoutes)
+app.use("/api/auth", authRoutes);
+app.use("/api/skills", skillRoutes);
+app.use("/api/projects", projectRoutes);
+app.use("/api/experiences", experienceRoutes);
+app.use("/api/messages", messageRoutes);
+app.use("/api/profile", profileRoutes)
+
 
 
 try {

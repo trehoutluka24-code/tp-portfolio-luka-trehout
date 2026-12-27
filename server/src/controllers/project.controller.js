@@ -1,4 +1,4 @@
-import Project from "../models/project.model.js";
+import Project from "../models/Project.js";
 
 export const getAllProjects = async (req, res) => {
     try {

@@ -1,4 +1,4 @@
-import Profile from "../models/profile.model.js";
+import Profile from "../models/Profile.js";
 
 export const getProfile = async (req, res) => {
     try {

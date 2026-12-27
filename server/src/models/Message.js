@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+import mongoose, { mongo } from "mongoose";
 
 const messageSchema = new mongoose.Schema({
     name: {
@@ -32,4 +32,4 @@ const messageSchema = new mongoose.Schema({
     }
 });
 
-module.exports = mongoose.model('Message', messageSchema);  
+export default mongoose.model("Message", messageSchema);  

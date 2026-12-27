@@ -1,4 +1,5 @@
-import {router} from 'express';
+import {Router} from 'express';
+import { verifyToken } from '../middlewares/auth.middleware.js';
 import {
     getAllProjects,
     getProjectById,
@@ -7,12 +8,12 @@ import {
     deleteProject
 } from '../controllers/project.controller.js';
 
-const router = router();
+const router = Router();
 
 router.get('/', getAllProjects);
 router.get('/:id', getProjectById);
-router.post('/', createProject);
-router.put('/:id', updateProject);
-router.delete('/:id', deleteProject);
+router.post('/', verifyToken, createProject);
+router.put('/:id', verifyToken, updateProject);
+router.delete('/:id', verifyToken, deleteProject);
 
 export default router;

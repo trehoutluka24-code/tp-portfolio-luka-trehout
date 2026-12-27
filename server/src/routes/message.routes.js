@@ -1,4 +1,4 @@
-import {router} from 'express';
+import {Router} from 'express';
 import {
     getAllMessages,
     getMessageById,
@@ -7,7 +7,7 @@ import {
     markAsRead
 } from '../controllers/message.controller.js';
 
-const router = router();
+const router = Router();
 
 router.get('/', getAllMessages);
 router.get('/:id', getMessageById);

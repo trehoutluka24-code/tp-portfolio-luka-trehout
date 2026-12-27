@@ -1,4 +1,4 @@
-import Message from "../models/message.model.js";
+import Message from "../models/Message.js";
 
 export const getAllMessages = async (req, res) => {
     try {
