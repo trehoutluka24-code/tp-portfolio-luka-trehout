@@ -1,4 +1,5 @@
 import {Router} from 'express';
+import { verifyToken } from '../middlewares/auth.middleware.js';
 import {
     getAllMessages,
     getMessageById,
@@ -9,11 +10,11 @@ import {
 
 const router = Router();
 
-router.get('/', getAllMessages);
-router.get('/:id', getMessageById);
+router.get('/', verifyToken, getAllMessages);
+router.get('/:id', verifyToken, getMessageById);
 router.post('/', createMessage);
-router.delete('/:id', deleteMessage);
-router.patch('/:id/read', markAsRead);
+router.delete('/:id', verifyToken, deleteMessage);
+router.patch('/:id/read', verifyToken, markAsRead);
 
 
 export default router;
