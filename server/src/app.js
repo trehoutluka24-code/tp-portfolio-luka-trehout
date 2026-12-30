@@ -9,6 +9,7 @@ import projectRoutes from "./routes/project.routes.js"
 import experienceRoutes from "./routes/experience.routes.js"
 import messageRoutes from "./routes/message.routes.js"
 import profileRoutes from "./routes/profile.routes.js"
+import path from "path";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
